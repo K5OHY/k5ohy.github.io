@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K5OHY: HF station planning apps</title>
+<meta name="description" content="Free web apps for portable and home HF stations: pick a spot, choose an antenna, model your terrain, and see how far you got out.">
+<meta name="theme-color" content="#0b1412">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K5OHY: plan your HF station, then see how far it gets">
+<meta property="og:description" content="Free web apps for portable and home HF stations: pick a spot, choose an antenna, model your terrain, and see how far you got out.">
+<meta property="og:url" content="https://k5ohy.github.io/">
+<meta property="og:image" content="https://k5ohy.github.io/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0e1916}
+a{color:#f2a978}a:hover{color:#ffc9a3}
+a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
+.navl{color:#ece6d9;text-decoration:none}.navl:hover{background:#1b2c27;color:#f2a978}
+.card:hover{border-color:#e8834a}
+.pin text{fill:#0e1916}.pin:hover rect{fill:#f2a978}
+@media(max-width:1180px){.pins{display:none}}
+@media(max-width:900px){.arc{display:none}}
+@media(max-width:700px){.herotext{padding-top:40px}}
+</style>
+</head>
+<body>
+<div style="background:#0e1916;color:#ece6d9;font:17px/1.5 Barlow,system-ui,sans-serif">
+<header style="background:#0b1412;border-bottom:1px solid #2b3f38;padding:8px max(4vw,16px)">
+<nav aria-label="K5OHY apps" style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px">
+<a href="./" style="font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:26px;color:#ece6d9;text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center;padding-right:16px">K5OHY</a>
+<a class="navl" href="https://k5ohy.github.io/pota-terrain/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">POTA map</a><a class="navl" href="https://k5ohy.github.io/antenna-bench/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">Antenna Bench</a><a class="navl" href="https://hfta-terrain-lab-912545390947.us-central1.run.app/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">Terrain Lab</a><a class="navl" href="https://farfieldlab.streamlit.app/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">FarField Lab</a></nav>
+</header>
+
+<section style="position:relative;height:640px;overflow:hidden;background:#10302e;padding:0 max(4vw,16px)">
+<svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A portable antenna on a bluff at sunset, with its signal arching over the sea to a distant shore" style="position:absolute;inset:0;width:100%;height:100%;font-family:Barlow,sans-serif">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10302e"></stop><stop offset=".5" stop-color="#3a5a4e"></stop><stop offset=".76" stop-color="#e08a52"></stop><stop offset="1" stop-color="#f7c58d"></stop></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a58"></stop><stop offset=".4" stop-color="#4d6a60"></stop><stop offset="1" stop-color="#17342f"></stop></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#132a24"></stop><stop offset="1" stop-color="#25483a"></stop></linearGradient>
+</defs>
+<rect width="1440" height="640" fill="url(#sky)"></rect>
+<circle cx="1130" cy="468" r="46" fill="#ffe3b8"></circle>
+<path d="M0 420 C120 380 200 400 300 372 C400 345 470 392 580 384 C700 376 790 430 900 470 L900 520 L0 520Z" fill="#5d7462"></path>
+<path d="M1180 494 C1230 470 1270 478 1310 456 C1350 436 1400 448 1440 430 L1440 520 L1180 520Z" fill="#6b6f5c"></path>
+<rect y="494" width="1440" height="146" fill="url(#sea)"></rect>
+<path d="M1096 506h70M1080 520h104M1104 536h60M1090 553h84" stroke="#ffe3b8" stroke-width="4" stroke-linecap="round" opacity=".75"></path>
+<path d="M0 470 C110 440 190 474 300 446 C390 424 470 470 560 452 L640 640 L0 640Z" fill="#2f5144"></path>
+<path d="M0 560 C140 520 260 540 400 500 C520 466 620 424 720 408 C770 400 830 398 868 408 C896 416 902 452 924 476 C944 498 950 540 984 566 C1010 586 1030 610 1060 640 L0 640Z" fill="url(#hill)"></path>
+<path d="M868 408 C896 416 902 452 924 476 C944 498 950 540 984 566 C1010 586 1030 610 1060 640 L960 640 C930 590 915 540 896 500 C884 470 880 430 868 408Z" fill="#c9774a"></path>
+<path d="M0 604 C200 580 420 600 640 566 C760 548 850 590 930 640 L0 640Z" fill="#0e1f1a"></path>
+<path d="M800 402V262" stroke="#0b1412" stroke-width="6"></path>
+<path d="M690 398 L800 264 L888 400" fill="none" stroke="#f2a978" stroke-width="3"></path>
+<circle cx="800" cy="263" r="6" fill="#ece6d9"></circle>
+<path d="M592 446 L632 398 L684 426 Z" fill="#e8834a"></path><path d="M632 398 L684 426 L662 432Z" fill="#a9552b"></path>
+<path d="M744 404v-20h34v20M738 384h46" stroke="#0b1412" stroke-width="4" fill="none"></path>
+<circle cx="722" cy="362" r="8" fill="#0b1412"></circle><path d="M720 376 L718 394 L734 394 L736 408 M721 380 L742 382 M712 396 h12 M714 396 v14" stroke="#0b1412" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path class="arc" d="M812 262 C900 130 1040 84 1130 120 C1240 164 1310 300 1338 400" fill="none" stroke="#ffe3b8" stroke-width="4" stroke-dasharray="2 13" stroke-linecap="round"></path>
+<path d="M1326 452 L1340 404 L1354 450M1331 434h18M1335 420h10" fill="none" stroke="#1a2b26" stroke-width="4"></path>
+<g class="pins">
+<a class="pin" href="https://k5ohy.github.io/pota-terrain/"><path d="M500 540 L600 446" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="330" y="540" width="226" height="50" rx="8" fill="#ece6d9"></rect><text x="344" y="561" font-size="17" font-weight="600">Where should I set up?</text><text x="344" y="580" font-size="15">POTA terrain map</text></a>
+<a class="pin" href="https://k5ohy.github.io/antenna-bench/"><path d="M850 226 L806 258" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="826" y="176" width="246" height="50" rx="8" fill="#ece6d9"></rect><text x="840" y="197" font-size="17" font-weight="600">Which antenna should I use?</text><text x="840" y="216" font-size="15">Antenna Bench</text></a>
+<a class="pin" href="https://hfta-terrain-lab-912545390947.us-central1.run.app/"><path d="M990 590 L934 500" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="990" y="572" width="266" height="50" rx="8" fill="#ece6d9"></rect><text x="1004" y="593" font-size="17" font-weight="600">What will the ground do to it?</text><text x="1004" y="612" font-size="15">HFTA Terrain Lab</text></a>
+<a class="pin" href="https://farfieldlab.streamlit.app/"><path d="M1264 352 L1326 396" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="1040" y="318" width="224" height="50" rx="8" fill="#ece6d9"></rect><text x="1054" y="339" font-size="17" font-weight="600">How far did I get out?</text><text x="1054" y="358" font-size="15">FarField Lab</text></a>
+</g>
+</svg>
+<div class="herotext" style="position:relative;max-width:1240px;margin:0 auto;padding-top:64px;pointer-events:none">
+<h1 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(38px,4.6vw,62px);max-width:11em">Plan your HF station, then see how far it gets</h1>
+<p style="margin:16px 0 0;font-size:20px;max-width:29em">Free web apps for portable and home stations, built by Tim, K5OHY. They run in your browser, with nothing to install.</p>
+</div>
+</section>
+<main>
+<section style="padding:clamp(36px,5vw,72px) max(4vw,16px)">
+<div style="max-width:1240px;margin:0 auto">
+<h2 style="margin:0 0 24px;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(30px,3.4vw,42px)">What do you want to find out?</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px">
+<article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<img src="img/pota-map.jpg" width="1200" height="752" loading="lazy" alt="3D view of a park colored by signal score, with the best and worst spots marked" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top">
+<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Where should I set up?</h3>
+<p style="margin:0;font-weight:600;color:#f2a978">POTA terrain map</p>
+<p style="margin:0 0 10px;color:#c3cdc7">Parks on the Air sites in all 50 states, ranked by how the ground helps or blocks a 20 m signal. See the best spot by car, on a trail, and the one to avoid.</p>
+<a href="https://k5ohy.github.io/pota-terrain/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open POTA terrain map</a>
+</div>
+</article>
+
+<article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<img src="img/antenna-bench.jpg" width="1200" height="673" loading="lazy" alt="Elevation patterns of a dipole, an end-fed and a vertical on 20 meters" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Which antenna should I use?</h3>
+<p style="margin:0;font-weight:600;color:#f2a978">Antenna Bench</p>
+<p style="margin:0 0 10px;color:#c3cdc7">Set up and compare portable antennas side by side, with feed line and matching losses included. Download any model and change it yourself.</p>
+<a href="https://k5ohy.github.io/antenna-bench/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open Antenna Bench</a>
+</div>
+</article>
+
+<article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<img src="img/terrain-lab.png" width="1240" height="698" loading="lazy" alt="Signal pattern from an antenna above sloping ground, 5.5 dB stronger at a low 5 degree angle than over flat ground" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center">
+<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">What will the ground do to it?</h3>
+<p style="margin:0;font-weight:600;color:#f2a978">HFTA Terrain Lab</p>
+<p style="margin:0 0 10px;color:#c3cdc7">Enter your location, antenna and height. See how your own hills and slopes change your signal in every direction, and which height works best.</p>
+<a href="https://hfta-terrain-lab-912545390947.us-central1.run.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open HFTA Terrain Lab</a>
+</div>
+</article>
+
+<article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<img src="img/farfield-lab.jpg" width="760" height="380" loading="lazy" alt="Map of stations across North America and Europe that heard K5OHY" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:right">
+<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">How far did I get out?</h3>
+<p style="margin:0;font-weight:600;color:#f2a978">FarField Lab</p>
+<p style="margin:0 0 10px;color:#c3cdc7">See who heard you on the Reverse Beacon Network and WSPR. Compare two antennas on the air, check which bands are open, or explore your activation log.</p>
+<a href="https://farfieldlab.streamlit.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open FarField Lab</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+<section style="background:#e8834a;color:#1a0d05;padding:clamp(36px,5vw,72px) max(4vw,16px)">
+<div style="max-width:1240px;margin:0 auto">
+<h2 style="margin:0 0 6px;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(30px,3.4vw,42px)">Smaller tools for the details</h2>
+<p style="margin:0 0 26px;font-size:19px">Numbers and lengths to use when you model or build.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px">
+<a href="https://k5ohy.github.io/Ground_Constants/" style="display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0e1916;color:#ece6d9;text-decoration:none">
+<svg viewBox="0 0 600 246" aria-hidden="true" style="display:block;width:100%"><rect width="600" height="246" fill="#f7c58d"></rect><path d="M0 92 C120 70 220 104 340 86 C440 72 520 92 600 80 V246 H0Z" fill="#4f6b45"></path><path d="M0 116 C120 94 220 128 340 110 C440 96 520 116 600 104 V246 H0Z" fill="#7a4a2c"></path><path d="M0 170 C140 150 260 186 380 164 C470 150 540 170 600 160 V246 H0Z" fill="#5a3420"></path><path d="M0 216 C140 200 260 226 380 210 C470 200 540 216 600 206 V246 H0Z" fill="#3a2318"></path><path d="M300 92 V200" stroke="#ece6d9" stroke-width="5"></path><circle cx="300" cy="62" r="30" fill="#0e1916"></circle><circle cx="300" cy="62" r="11" fill="#f2a978"></circle></svg>
+<span style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:28px">Ground Constants Estimator</strong><span style="color:#c3cdc7">Click anywhere on the map to estimate how well the soil there conducts, ready to paste into an antenna model.</span></span></a>
+<a href="https://k5ohy.github.io/doublet-planner/dist/" style="display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0e1916;color:#ece6d9;text-decoration:none">
+<img src="img/doublet-planner.jpg" width="1200" height="492" loading="lazy" alt="Drawing of an off-center-fed antenna on a 28 foot mast with window line to a tuner" style="display:block;width:100%;height:auto;aspect-ratio:600/246;object-fit:cover">
+<span style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:28px">Doublet Feedline Planner</strong><span style="color:#c3cdc7">See which bands your tuner can match, where the power is lost, and which wire and feed line lengths cover the most bands.</span></span></a>
+</div>
+</div>
+</section>
+</main>
+<footer style="padding:clamp(36px,5vw,72px) max(4vw,16px);background:#0b1412">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center">
+<p style="margin:0 auto 0 0;max-width:36em;color:#c3cdc7">Built by Tim, K5OHY. The planning apps give modeled estimates. FarField Lab uses real reception reports, so you can check the plan on the air.</p>
+<a href="https://www.youtube.com/channel/UCIC-2zaArxsTio30uCLK5nA" style="min-height:44px;display:inline-flex;align-items:center">Watch on YouTube</a>
+<a href="https://github.com/K5OHY" style="min-height:44px;display:inline-flex;align-items:center">Code on GitHub</a>
+</div>
+</footer>
+</div>
+</body>
+</html>
