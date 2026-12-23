@@ -11,7 +11,7 @@
   const APPS = [ // id, name, extra words shown when there is room, address
     ['bench', 'Antenna Bench', '', 'https://k5ohy.github.io/antenna-bench/'],
     ['farfield', 'FarField Lab', '', 'https://farfieldlab.streamlit.app/'],
-    ['hfta', 'HFTA', ' Terrain Lab', 'https://hfta-terrain-lab-912545390947.us-central1.run.app/'],
+    ['hfta', 'HFTA', ' Terrain Lab', 'https://hfta-lab.web.app/'],
     ['pota', 'POTA', ' map', 'https://k5ohy.github.io/pota-terrain/'],
   ];
   const host = document.getElementById('k5ohy-bar');
