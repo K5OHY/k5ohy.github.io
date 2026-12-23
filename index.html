@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K5OHY: HF station planning apps</title>
-<meta name="description" content="Free web apps for portable and home HF stations: pick a spot, choose an antenna, model your terrain, and see how far you got out.">
+<meta name="description" content="Free web apps for portable and home HF stations: compare antennas, see how far you got out, model your terrain, and find the best spot in a park.">
 <meta name="theme-color" content="#0b1412">
 <meta property="og:type" content="website">
 <meta property="og:title" content="K5OHY: plan your HF station, then see how far it gets">
-<meta property="og:description" content="Free web apps for portable and home HF stations: pick a spot, choose an antenna, model your terrain, and see how far you got out.">
+<meta property="og:description" content="Free web apps for portable and home HF stations: compare antennas, see how far you got out, model your terrain, and find the best spot in a park.">
 <meta property="og:url" content="https://k5ohy.github.io/">
 <meta property="og:image" content="https://k5ohy.github.io/img/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <header style="background:#0b1412;border-bottom:1px solid #2b3f38;padding:8px max(4vw,16px)">
 <nav aria-label="K5OHY apps" style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px">
 <a href="./" style="font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:26px;color:#ece6d9;text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center;padding-right:16px">K5OHY</a>
-<a class="navl" href="https://k5ohy.github.io/pota-terrain/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">POTA map</a><a class="navl" href="https://k5ohy.github.io/antenna-bench/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">Antenna Bench</a><a class="navl" href="https://hfta-terrain-lab-912545390947.us-central1.run.app/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">Terrain Lab</a><a class="navl" href="https://farfieldlab.streamlit.app/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">FarField Lab</a></nav>
+<a class="navl" href="https://k5ohy.github.io/antenna-bench/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">Antenna Bench</a><a class="navl" href="https://farfieldlab.streamlit.app/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">FarField Lab</a><a class="navl" href="https://hfta-terrain-lab-912545390947.us-central1.run.app/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">Terrain Lab</a><a class="navl" href="https://k5ohy.github.io/pota-terrain/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px;">POTA map</a></nav>
 </header>
 
 <section style="position:relative;height:640px;overflow:hidden;background:#10302e;padding:0 max(4vw,16px)">
@@ -62,10 +62,10 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <path class="arc" d="M812 262 C900 130 1040 84 1130 120 C1240 164 1310 300 1338 400" fill="none" stroke="#ffe3b8" stroke-width="4" stroke-dasharray="2 13" stroke-linecap="round"></path>
 <path d="M1326 452 L1340 404 L1354 450M1331 434h18M1335 420h10" fill="none" stroke="#1a2b26" stroke-width="4"></path>
 <g class="pins">
-<a class="pin" href="https://k5ohy.github.io/pota-terrain/"><path d="M500 540 L600 446" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="330" y="540" width="226" height="50" rx="8" fill="#ece6d9"></rect><text x="344" y="561" font-size="17" font-weight="600">Where should I set up?</text><text x="344" y="580" font-size="15">POTA terrain map</text></a>
 <a class="pin" href="https://k5ohy.github.io/antenna-bench/"><path d="M850 226 L806 258" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="826" y="176" width="246" height="50" rx="8" fill="#ece6d9"></rect><text x="840" y="197" font-size="17" font-weight="600">Which antenna should I use?</text><text x="840" y="216" font-size="15">Antenna Bench</text></a>
-<a class="pin" href="https://hfta-terrain-lab-912545390947.us-central1.run.app/"><path d="M990 590 L934 500" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="990" y="572" width="266" height="50" rx="8" fill="#ece6d9"></rect><text x="1004" y="593" font-size="17" font-weight="600">What will the ground do to it?</text><text x="1004" y="612" font-size="15">HFTA Terrain Lab</text></a>
 <a class="pin" href="https://farfieldlab.streamlit.app/"><path d="M1264 352 L1326 396" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="1040" y="318" width="224" height="50" rx="8" fill="#ece6d9"></rect><text x="1054" y="339" font-size="17" font-weight="600">How far did I get out?</text><text x="1054" y="358" font-size="15">FarField Lab</text></a>
+<a class="pin" href="https://hfta-terrain-lab-912545390947.us-central1.run.app/"><path d="M990 590 L934 500" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="990" y="572" width="266" height="50" rx="8" fill="#ece6d9"></rect><text x="1004" y="593" font-size="17" font-weight="600">What does my ground do?</text><text x="1004" y="612" font-size="15">HFTA Terrain Lab</text></a>
+<a class="pin" href="https://k5ohy.github.io/pota-terrain/"><path d="M500 540 L600 446" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="330" y="540" width="226" height="50" rx="8" fill="#ece6d9"></rect><text x="344" y="561" font-size="17" font-weight="600">Where should I set up?</text><text x="344" y="580" font-size="15">POTA terrain map</text></a>
 </g>
 </svg>
 <div class="herotext" style="position:relative;max-width:1240px;margin:0 auto;padding-top:64px;pointer-events:none">
@@ -79,16 +79,6 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <h2 style="margin:0 0 24px;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(30px,3.4vw,42px)">What do you want to find out?</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px">
 <article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
-<img src="img/pota-map.jpg" width="1200" height="752" loading="lazy" alt="3D view of a park colored by signal score, with the best and worst spots marked" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top">
-<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
-<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Where should I set up?</h3>
-<p style="margin:0;font-weight:600;color:#f2a978">POTA terrain map</p>
-<p style="margin:0 0 10px;color:#c3cdc7">Parks on the Air sites in all 50 states, ranked by how the ground helps or blocks a 20 m signal. See the best spot by car, on a trail, and the one to avoid.</p>
-<a href="https://k5ohy.github.io/pota-terrain/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open POTA terrain map</a>
-</div>
-</article>
-
-<article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
 <img src="img/antenna-bench.jpg" width="1200" height="673" loading="lazy" alt="Elevation patterns of a dipole, an end-fed and a vertical on 20 meters" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center">
 <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
 <h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Which antenna should I use?</h3>
@@ -99,9 +89,19 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 </article>
 
 <article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<img src="img/farfield-lab.jpg" width="760" height="380" loading="lazy" alt="Map of stations across North America and Europe that heard K5OHY" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:right">
+<div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">How far did I get out?</h3>
+<p style="margin:0;font-weight:600;color:#f2a978">FarField Lab</p>
+<p style="margin:0 0 10px;color:#c3cdc7">See who heard you on the Reverse Beacon Network and WSPR. Compare two antennas on the air, check which bands are open, or explore your activation log.</p>
+<a href="https://farfieldlab.streamlit.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open FarField Lab</a>
+</div>
+</article>
+
+<article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
 <img src="img/terrain-lab.png" width="1240" height="698" loading="lazy" alt="Signal pattern from an antenna above sloping ground, 5.5 dB stronger at a low 5 degree angle than over flat ground" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center">
 <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
-<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">What will the ground do to it?</h3>
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">What does my ground do?</h3>
 <p style="margin:0;font-weight:600;color:#f2a978">HFTA Terrain Lab</p>
 <p style="margin:0 0 10px;color:#c3cdc7">Enter your location, antenna and height. See how your own hills and slopes change your signal in every direction, and which height works best.</p>
 <a href="https://hfta-terrain-lab-912545390947.us-central1.run.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open HFTA Terrain Lab</a>
@@ -109,12 +109,12 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 </article>
 
 <article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
-<img src="img/farfield-lab.jpg" width="760" height="380" loading="lazy" alt="Map of stations across North America and Europe that heard K5OHY" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:right">
+<img src="img/pota-map.jpg" width="1200" height="752" loading="lazy" alt="3D view of a park colored by signal score, with the best and worst spots marked" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top">
 <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
-<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">How far did I get out?</h3>
-<p style="margin:0;font-weight:600;color:#f2a978">FarField Lab</p>
-<p style="margin:0 0 10px;color:#c3cdc7">See who heard you on the Reverse Beacon Network and WSPR. Compare two antennas on the air, check which bands are open, or explore your activation log.</p>
-<a href="https://farfieldlab.streamlit.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open FarField Lab</a>
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Where should I set up?</h3>
+<p style="margin:0;font-weight:600;color:#f2a978">POTA terrain map</p>
+<p style="margin:0 0 10px;color:#c3cdc7">Parks on the Air sites in all 50 states, ranked by how the ground helps or blocks a 20 m signal. See the best spot by car, on a trail, and the one to avoid.</p>
+<a href="https://k5ohy.github.io/pota-terrain/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open POTA terrain map</a>
 </div>
 </article>
 
