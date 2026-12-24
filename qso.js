@@ -1,16 +1,16 @@
 /* The Morse code in the home page picture: a short contact (QSO) between Tim, K5OHY, and a made-up station.
    One clock drives it all: the key, the dots and dashes crossing the sky, the words under the headline and the sound.
-   To change what they say, edit QSO below. T is Tim, D is the distant station. "=" is the Morse break sign and "*" is SK (end of contact). */
+   To change what they say, edit QSO below. T is Tim, D is the distant station. "=" is sent as BT (a pause between thoughts) and "*" as SK (end of contact). */
 (() => {
   const QSO = [
     ['T', 'CQ POTA DE K5OHY K'],
     ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
     ['T', 'W1QRO GA SAM UR 599 BK'],   // Sam, as in Morse
-    ['D', 'BK GA TIM NICE SIG UR 599 PLUS = LOG PERIODIC UP 70 FT HR = WHAT ANT TODAY? BK'],
-    ['T', 'BK WHIP DOUBLET UP 28 FT ES 75 W = ON EDGE OF 200 FT BLUFF HELPS MY TAKEOFF BK'],
-    ['D', 'BK FB = BLUFF GOT A NAME? BK'],
+    ['D', 'BK GA TIM NICE SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = WHAT ANT TODAY? BK'],
+    ['T', 'BK FB SAM = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
+    ['D', 'BK WOW FB = WHAT DO THEY CALL THE BLUFF? BK'],
     ['T', 'BK SCENIC MOUNTAIN = 200 FT IS A MOUNTAIN HERE HI HI BK'],
-    ['D', 'HI HI THEN MY TOWER IS A HILL = 73 TIM E E'],
+    ['D', 'HI HI THEN MY TOWER IS A HILL = TNX TIM 73 E E'],
     ['T', '73 SAM E E'],
   ];
   const EGGS = { cactus: 'OUCH', tent: 'ZZZ ZZZ QRX COFFEE', tower: 'WHAT HATH GOD WROUGHT' };
@@ -34,7 +34,7 @@
       if (c === ' ') { letters.push([t, ' ']); t += 4 * UNIT; continue; }   // 3 already passed after the letter: 7 in all
       for (const e of CODE[c]) { const d = (e === '-' ? 3 : 1) * UNIT; downs.push([t, t + d]); t += d + UNIT; }
       t += 2 * UNIT;
-      letters.push([t - 3 * UNIT, c === '*' ? 'SK' : c]);
+      letters.push([t - 3 * UNIT, c === '*' ? 'SK' : c === '=' ? 'BT' : c]);
     }
     return { from, start, end: t, downs, letters };
   }
@@ -130,6 +130,31 @@
   document.addEventListener('visibilitychange', () => { booked = 0; if (document.hidden) quiet(); });
   for (const [id, words] of Object.entries(EGGS)) for (const el of document.querySelectorAll('.egg-' + id))
     el.addEventListener('click', () => { setRunning(true); play([[id === 'tower' ? 'D' : 'T', words]]); });
+
+  // Click the sun: today's solar numbers from NOAA, which Tim also sends in Morse
+  const NOAA = 'https://services.swpc.noaa.gov/', sun = $('sun'), panel = $('solar'), out = $('solar-out');
+  const get = (path, as) => fetch(NOAA + path, { signal: AbortSignal.timeout(10000) }).then(r => { if (!r.ok) throw Error(r.status); return r[as](); });
+  async function solar() {
+    panel.hidden = false; out.textContent = 'Asking NOAA...'; $('solar-close').focus();
+    const [days, kps] = await Promise.allSettled([get('text/daily-solar-indices.txt', 'text'), get('products/noaa-planetary-k-index.json', 'json')]);
+    // each daily row: year, month, day, solar flux, sunspot number; -999 and the like mean "not measured"
+    const rows = days.value ? days.value.split('\n').map(l => l.trim().split(/\s+/)).filter(l => /^\d{4}$/.test(l[0]) && +l[3] > 0 && +l[4] >= 0) : [];
+    const day = rows.at(-1), kp = kps.value ? Math.round(kps.value.at(-1).Kp) : NaN;
+    if (!day && isNaN(kp)) { out.textContent = "NOAA's numbers didn't load. Try again in a minute."; return; }
+    const flux = day ? +day[3] : NaN, spots = day ? +day[4] : NaN, tiles = [], said = [];
+    const add = (name, code, v) => { if (!isNaN(v)) { tiles.push(`<div><b>${v}</b>${name}</div>`); said.push(code + ' ' + v); } };
+    add('Sunspots', 'SSN', spots); add('Solar flux', 'SFI', flux); add('Kp index', 'KP', kp);
+    const bands = isNaN(flux) ? '' : flux < 90 ? 'Low flux: try 20 and 17 m by day and 40 m at night. 10 m will be mostly quiet.'
+      : flux < 130 ? 'Fair flux: 20 and 17 m should do well by day, and 15 m is worth a listen.' : 'High flux: 10, 12 and 15 m are worth a try by day.';
+    const field = isNaN(kp) ? '' : kp < 4 ? 'The magnetic field is calm.' : kp < 5 ? 'The magnetic field is unsettled.' : 'There is a geomagnetic storm, so expect rough paths near the poles.';
+    out.innerHTML = `<div class="nums">${tiles.join('')}</div><p>${bands} ${field}</p><p>Solar Cycle 25 is past its peak and winding down.</p><small>NOAA${day ? `, sunspots and flux for ${new Date(Date.UTC(day[0], day[1] - 1, day[2])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}` : ''}</small>`;
+    setRunning(true); play([['T', said.join(' = ')]]);
+  }
+  sun.addEventListener('click', solar);
+  sun.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); solar(); } });
+  const shut = () => { panel.hidden = true; sun.focus({ preventScroll: true }); };
+  $('solar-close').onclick = shut;
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 
   $('qso').hidden = false;
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { setRunning(false); now = show[0].end; draw(); }

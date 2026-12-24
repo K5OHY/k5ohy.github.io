@@ -26,6 +26,11 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .hero{height:clamp(640px,44.4vw,780px)}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 [class^=egg]{cursor:pointer}
+#sun{cursor:pointer}#sun:hover{fill:#fff1d6}#sun:focus{outline:none}#sun:focus-visible{stroke:#fff;stroke-width:4}
+.solar{position:absolute;right:max(4vw,16px);bottom:24px;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:18px 20px;border-radius:12px;background:#0e1916;border:1px solid #e8834a;font-size:16px;line-height:1.45}
+.solar[hidden]{display:none}.solar h2{margin:0 40px 12px 0;font:700 24px/1.1 'Barlow Condensed',Barlow,sans-serif}.solar p{margin:10px 0 0}.solar small{display:block;margin:8px 0 12px;color:#a9b8b0;font-size:14px}
+.solar button{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:#ece6d9;font-size:26px;cursor:pointer}
+.nums{display:flex;gap:8px}.nums div{flex:1;padding:8px 10px;border-radius:8px;background:#1b2c27;font-size:14px}.nums b{display:block;font:700 30px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#ffe3b8}
 .qso{display:flex;align-items:flex-end;gap:14px;margin-top:20px;max-width:460px;pointer-events:auto}
 .qso[hidden]{display:none}
 .said{flex:1;min-width:0;font:600 14px/20px Barlow,system-ui,sans-serif}
@@ -43,14 +48,14 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <div style="background:#0e1916;color:#ece6d9;font:17px/1.5 Barlow,system-ui,sans-serif">
 
 <section class="hero" style="position:relative;overflow:hidden;background:#10302e;padding:0 max(4vw,16px)">
-<svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tim, K5OHY, with short curly hair, glasses and a full gray beard, sends Morse code from the limestone bluff at Big Spring State Park, Texas, at sunset. His 44 ft whip doublet, fed with ladder line, carries the signal over the town and the plains to a log periodic on a distant tower." class="scene" style="font-family:Barlow,sans-serif">
+<svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Tim, K5OHY, with short curly hair, glasses and a full gray beard, sends Morse code from the limestone bluff at Big Spring State Park, Texas, at sunset. His 44 ft whip doublet, fed with ladder line, carries the signal over the town and the plains to a log periodic on a distant tower." class="scene" style="font-family:Barlow,sans-serif">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10302e"></stop><stop offset=".5" stop-color="#3a5a4e"></stop><stop offset=".76" stop-color="#e08a52"></stop><stop offset="1" stop-color="#f7c58d"></stop></linearGradient>
 <linearGradient id="plain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08254"></stop><stop offset=".35" stop-color="#6d6147"></stop><stop offset="1" stop-color="#22362b"></stop></linearGradient>
 <linearGradient id="hill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#132a24"></stop><stop offset="1" stop-color="#25483a"></stop></linearGradient>
 </defs>
 <rect width="1440" height="640" fill="url(#sky)"></rect>
-<circle cx="1130" cy="468" r="46" fill="#ffe3b8"></circle>
+<circle id="sun" cx="1130" cy="468" r="46" fill="#ffe3b8" role="button" tabindex="0" aria-label="Solar weather"></circle>
 <path d="M0 420 C120 380 200 400 300 372 C400 345 470 392 580 384 C700 376 790 430 900 470 L900 520 L0 520Z" fill="#5d7462"></path>
 <path d="M880 494L905 481H1010L1034 494ZM1200 494L1222 474H1330L1352 482H1440V494Z" fill="#7a5a48"></path>
 <path d="M1020 494V460M1020 460l17.6 6.4M1020 460l-14.3 12.0M1020 460l-3.2 -18.4M1052 494V466M1052 466l5.3 14.5M1052 466l-15.2 -2.7M1052 466l9.9 -11.8M1232 474V444M1232 444l12.6 10.6M1232 444l-15.5 5.6M1232 444l2.9 -16.2M1270 474V440M1270 440l-1.6 18.6M1270 440l-15.3 -10.7M1270 440l16.9 -7.9M1392 482V452M1392 452l16.2 2.9M1392 452l-10.6 12.6M1392 452l-5.6 -15.5" stroke="#f3dcc0" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
@@ -122,6 +127,8 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <p style="margin:16px 0 0;font-size:20px;max-width:24em">Free web apps for portable and home stations, built by Tim, K5OHY. They run in your browser, with nothing to install.</p>
 <div class="qso" id="qso" hidden><div class="said" aria-hidden="true"><b id="qso-who"></b><p><span id="qso-text"></span></p></div><button id="qso-listen" type="button" aria-pressed="false" title="Hear the Morse code">Listen</button><button id="qso-pause" type="button">Pause</button></div>
 </div>
+<div class="solar" id="solar" role="dialog" aria-label="Solar weather" hidden><h2>Solar weather</h2><button id="solar-close" type="button" aria-label="Close">×</button>
+<div id="solar-out" aria-live="polite"></div><a href="https://farfieldlab.streamlit.app/conditions" target="_blank" rel="noopener">See band conditions in FarField Lab</a></div>
 </section>
 <main>
 <section style="padding:clamp(36px,5vw,72px) max(4vw,16px)">
