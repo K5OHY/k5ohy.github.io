@@ -28,6 +28,11 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .scene{position:absolute;inset:0;width:100%;height:100%}
 [class^=egg]{cursor:pointer}
 #sun{cursor:pointer}#sun:hover{fill:#fff1d6}#sun:focus{outline:none}#sun:focus-visible{stroke:#fff;stroke-width:4}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bulb{animation:glow 2.8s infinite}@keyframes glow{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
+.tune{position:absolute;left:max(4vw,16px);bottom:12px;width:220px;border-radius:10px;overflow:hidden;background:#0e1916;border:1px solid #2b3f38}
+.tune[hidden]{display:none}.tune p{margin:0 32px 0 10px;font:600 13px/28px Barlow,system-ui,sans-serif}.tune iframe{display:block;border:0}
+.tune button{position:absolute;top:0;right:0;width:32px;height:28px;border:0;background:none;color:#ece6d9;font-size:20px;line-height:1;cursor:pointer}
 .solar{position:absolute;right:max(4vw,16px);bottom:24px;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:18px 20px;border-radius:12px;background:#0e1916;border:1px solid #e8834a;font-size:16px;line-height:1.45}
 .solar[hidden]{display:none}.solar h2{margin:0 40px 12px 0;font:700 24px/1.1 'Barlow Condensed',Barlow,sans-serif}.solar p{margin:10px 0 0}.solar small{display:block;margin:8px 0 12px;color:#a9b8b0;font-size:14px}
 .solar button{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:#ece6d9;font-size:26px;cursor:pointer}
@@ -41,7 +46,7 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .qso button[aria-pressed=true]{background:#e8834a;color:#1a0d05;border-color:#e8834a}
 /* The scene is 1440 units wide. Narrower windows show a part of it, always with the tower in view (its right edge is at 1395). */
 @media(max-width:1365px){.scene{width:1365px;left:calc(100vw - 1365px)}}
-@media(max-width:1240px){.pins{display:none}.hero{height:800px}.scene{top:auto;bottom:0;height:600px;left:calc(100vw - 1323px)}.herotext{padding-top:40px!important}.mini{transform:translate(215px,53px) scale(.8)}}
+@media(max-width:1240px){.tune{position:fixed;z-index:5}.pins{display:none}.hero{height:800px}.scene{top:auto;bottom:0;height:600px;left:calc(100vw - 1323px)}.herotext{padding-top:40px!important}.mini{transform:translate(215px,53px) scale(.8)}}
 @media(max-width:900px){.hero{height:auto;padding-bottom:62vw!important}.scene{width:160vw;height:71.1vw;left:-55vw}}   /* units 495 to 1395 */
 @media(max-width:720px){.hero{padding-bottom:85vw!important}.scene{width:240vw;height:106.7vw;left:-83.4vw}   /* units 500 to 1100, so move the far things closer */
 .far{display:none}#sun{transform:translate(-152px,0)}.town{transform:translate(-112px,0)}.egg-tower{transform:translate(-83px,73px) scale(.85)}
@@ -130,8 +135,10 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <g fill="#fff"><ellipse cx="-8.5" cy="-1.8" rx="3.4" ry="2.3"></ellipse><ellipse cx="8.5" cy="-1.8" rx="3.4" ry="2.3"></ellipse></g><g fill="#33505a"><circle cx="-7.9" cy="-1.8" r="1.8"></circle><circle cx="9.1" cy="-1.8" r="1.8"></circle></g><path d="M-12-3.2Q-8.5-5.4-5-3.2M5-3.2Q8.5-5.4 12-3.2M-14 4.5l-2 .8M14 4.5l2 .8" fill="none" stroke="#a66a50" stroke-width="1.1"></path>
 <path d="M-15.5-6H-3Q-2.5 4-8.5 4.5Q-15 4.5-15.5-6ZM3-6H15.5Q15 4.5 8.5 4.5Q2.5 4 3-6Z" fill="#fff" fill-opacity=".16" stroke="#d9d6cc" stroke-width="1.4"></path>
 <path d="M-3-2V-6H-15.5V-2M3-2V-6H15.5V-2M-15.5-6H-20M15.5-6H20" fill="none" stroke="#3a2a26" stroke-width="1.6"></path><path d="M-3-4.5Q0-6 3-4.5" fill="none" stroke="#f1ead9" stroke-width="1.6"></path>
+<g id="hat"></g>
 </g>
 <path class="arc" id="arc" d="M1002 170C1060 104 1110 96 1160 122C1240 164 1290 270 1306 384" fill="none" stroke="#ffe3b8" stroke-width="4.5" stroke-dasharray="0 2000" stroke-linecap="round"></path>
+<g id="dress"></g>
 <g class="egg-tower"><path d="M1305 380h75v104h-75z" fill="#000" fill-opacity="0"></path><path d="M1340 406V396M1309 398.2L1375 395" stroke="#1a2b26" stroke-width="3.5" stroke-linecap="round"></path><path d="M1310.6 405.2L1317.4 390.8M1317.0 406.2L1325.0 389.1M1324.2 407.6L1333.8 386.9M1332.1 409.4L1343.9 384.2M1340.9 411.6L1355.1 381.0M1350.4 414.2L1367.6 377.3M1360.7 417.2L1381.3 373.1" stroke="#1a2b26" stroke-width="2.2" stroke-linecap="round"></path>
 <path d="M1326 484 L1340 404 L1354 484M1329 464h22M1332 446h16M1335 428h10" fill="none" stroke="#1a2b26" stroke-width="4"></path></g>
 <g class="pins">
@@ -141,11 +148,13 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <a class="pin" href="https://k5ohy.github.io/pota-terrain/"><path d="M470 540 L463 466" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="330" y="540" width="226" height="50" rx="8" fill="#ece6d9"></rect><text x="344" y="561" font-size="17" font-weight="600">Where should I set up?</text><text x="344" y="580" font-size="15">POTA Terrain</text></a>
 </g>
 </svg>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div class="herotext" style="position:relative;max-width:1240px;margin:0 auto;padding-top:64px;pointer-events:none">
 <h1 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(38px,4.6vw,62px);max-width:11em">Plan your HF station, then see how far it gets</h1>
 <p style="margin:16px 0 0;font-size:20px;max-width:24em">Free web apps for portable and home stations, built by Tim, K5OHY. They run in your browser, with nothing to install.</p>
 <div class="qso" id="qso" hidden><div class="said" aria-hidden="true"><b id="qso-who"></b><p><span id="qso-text"></span></p></div><button id="qso-listen" type="button" aria-pressed="false" title="Hear the Morse code">Listen</button><button id="qso-pause" type="button">Pause</button></div>
 </div>
+<div class="tune" id="tune" hidden><p id="tune-title"></p><button id="tune-close" type="button" aria-label="Close the music">×</button><div id="tune-video"></div></div>
 <div class="solar" id="solar" role="dialog" aria-label="Solar weather" hidden><h2>Solar weather</h2><button id="solar-close" type="button" aria-label="Close">×</button>
 <div id="solar-out" aria-live="polite"></div><a href="https://farfieldlab.streamlit.app/conditions" target="_blank" rel="noopener">See band conditions in FarField Lab</a></div>
 </section>
@@ -221,6 +230,7 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 </div>
 </footer>
 </div>
+<script src="themes.js"></script>
 <script src="qso.js"></script>
 </body>
 </html>

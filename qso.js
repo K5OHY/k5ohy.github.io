@@ -14,6 +14,7 @@
     ['T', 'R TNX 73 ES CUL DE K5OHY E E'],
     ['D', 'E E'],
   ];
+  if (window.holiday?.greeting) QSO.unshift(['T', holiday.greeting, 'bug']);   // see themes.js
   const EGGS = { cactus: 'OUCH', tower: 'WHAT HATH GOD WROUGHT' };
   const CODE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
     N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
@@ -37,8 +38,8 @@
 
   // Turn the words into key-down times. Tim's keyer is even. Sam is on a bug: the spring makes quick, perfectly even dits,
   // but every dah and every space is made by hand, so the dahs run long and no two are quite alike.
-  function key(from, words, start) {
-    const downs = [], letters = [], bug = from === 'D';
+  function key(from, words, start, bug) {
+    const downs = [], letters = [];
     let t = start, seed = words.length;
     const hand = () => (seed = seed * 16807 % 2147483647) / 2147483647;   // the same swing every time
     for (const [n, c] of [...words].entries()) {
@@ -58,7 +59,7 @@
   }
   function build(lines) {
     let t = 0.8;
-    return lines.map(([from, words]) => { const o = key(from, words, t); t = o.end + TURN; return o; });
+    return lines.map(([from, words, bug]) => { const o = key(from, words, t, from === 'D' || !!bug); t = o.end + TURN; return o; });
   }
   let show = build(QSO), now = 0, last = 0, running = true, sound = null, booked = 0;
 
@@ -122,6 +123,7 @@
       now += dt;
       if (now > show.at(-1).end + travel + 2.5) play(QSO);
       draw();
+      window.holiday?.fall?.(dt);
       if (sound && sound.on) book();
     }
     requestAnimationFrame(step);
@@ -139,6 +141,7 @@
     }
     sound.on = on; booked = 0;
     if (on) sound.ctx.resume(); else quiet();
+    window.holiday?.play?.(on);
     listen.setAttribute('aria-pressed', on);
     listen.textContent = on ? 'Sound off' : 'Listen';
   }
