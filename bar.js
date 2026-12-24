@@ -6,15 +6,29 @@
    <div id="k5ohy-bar" data-app="pota" style="height:40px;background:#0b1412"><a href="https://k5ohy.github.io/" style="color:#ece6d9;font:700 17px/40px system-ui;padding:0 16px">K5OHY</a></div>
    <script async src="https://k5ohy.github.io/bar.js"></script>
 
-   The bar lives in a shadow root, so it and the app's own styles cannot affect each other. */
+   The bar lives in a shadow root, so it and the app's own styles cannot affect each other.
+   The script also counts visits. A page that has the script but not the div gets no bar, only the count: the smaller tools do that. */
 (() => {
+  /* Count the visit at https://k5ohy.goatcounter.com (no cookies). Only the page, its title, the site that sent the visitor and
+     the screen size are sent, never what follows ? or #, which can hold a place someone typed in. Antenna Bench counts itself. */
+  const LIVE = { 'k5ohy.github.io': '', 'hfta-lab.web.app': '/hf-terrain-lab' }, site = LIVE[location.hostname];
+  const host = document.getElementById('k5ohy-bar');
+  if (site !== undefined && host?.dataset.app !== 'bench' && !navigator.webdriver) {
+    new Image().src = 'https://k5ohy.goatcounter.com/count?' + new URLSearchParams({
+      p: site + location.pathname,
+      t: document.title,
+      r: document.referrer.split(/[?#]/)[0],
+      s: [screen.width, screen.height, devicePixelRatio || 1].join(),
+      rnd: Math.random().toString(36).slice(2, 8),
+    });
+  }
+
   const APPS = [ // id, name, extra words shown when there is room, address
     ['bench', 'Antenna Bench', '', 'https://k5ohy.github.io/antenna-bench/'],
     ['farfield', 'FarField', ' Lab', 'https://farfieldlab.streamlit.app/'],
     ['hfta', 'HF Terrain', ' Lab', 'https://hfta-lab.web.app/'],
     ['pota', 'POTA', ' Terrain', 'https://k5ohy.github.io/pota-terrain/'],
   ];
-  const host = document.getElementById('k5ohy-bar');
   if (!host || host.shadowRoot) return;
   const here = host.dataset.app;
   const link = ([id, name, more, url]) =>
@@ -31,17 +45,4 @@
     @media(max-width:350px){nav{padding:0}a{padding:0 4px;font-size:12px}.home{font-size:14px}}
     @media print{nav{display:none}}
   </style><nav aria-label="K5OHY apps"><a class="home" href="https://k5ohy.github.io/"${here === 'home' ? ' aria-current="page"' : ''}>K5OHY</a>${APPS.map(link).join('')}</nav>`;
-
-  /* Count the visit at https://k5ohy.goatcounter.com (no cookies). Only the page, its title, the site that sent the visitor and
-     the screen size are sent, never what follows ? or #, which can hold a place someone typed in. Antenna Bench counts itself. */
-  const LIVE = { 'k5ohy.github.io': '', 'hfta-lab.web.app': '/hf-terrain-lab' }, site = LIVE[location.hostname];
-  if (site === undefined || here === 'bench' || navigator.webdriver) return;
-  const visit = {
-    p: site + location.pathname,
-    t: document.title,
-    r: document.referrer.split(/[?#]/)[0],
-    s: [screen.width, screen.height, devicePixelRatio || 1].join(),
-    rnd: Math.random().toString(36).slice(2, 8),
-  };
-  new Image().src = 'https://k5ohy.goatcounter.com/count?' + new URLSearchParams(visit);
 })();
