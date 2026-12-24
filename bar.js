@@ -31,4 +31,17 @@
     @media(max-width:350px){nav{padding:0}a{padding:0 4px;font-size:12px}.home{font-size:14px}}
     @media print{nav{display:none}}
   </style><nav aria-label="K5OHY apps"><a class="home" href="https://k5ohy.github.io/"${here === 'home' ? ' aria-current="page"' : ''}>K5OHY</a>${APPS.map(link).join('')}</nav>`;
+
+  /* Count the visit at https://k5ohy.goatcounter.com (no cookies). Only the page, its title, the site that sent the visitor and
+     the screen size are sent, never what follows ? or #, which can hold a place someone typed in. Antenna Bench counts itself. */
+  const LIVE = { 'k5ohy.github.io': '', 'hfta-lab.web.app': '/hf-terrain-lab' }, site = LIVE[location.hostname];
+  if (site === undefined || here === 'bench' || navigator.webdriver) return;
+  const visit = {
+    p: site + location.pathname,
+    t: document.title,
+    r: document.referrer.split(/[?#]/)[0],
+    s: [screen.width, screen.height, devicePixelRatio || 1].join(),
+    rnd: Math.random().toString(36).slice(2, 8),
+  };
+  new Image().src = 'https://k5ohy.goatcounter.com/count?' + new URLSearchParams(visit);
 })();
