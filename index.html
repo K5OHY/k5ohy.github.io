@@ -32,11 +32,10 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .solar[hidden]{display:none}.solar h2{margin:0 40px 12px 0;font:700 24px/1.1 'Barlow Condensed',Barlow,sans-serif}.solar p{margin:10px 0 0}.solar small{display:block;margin:8px 0 12px;color:#a9b8b0;font-size:14px}
 .solar button{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:#ece6d9;font-size:26px;cursor:pointer}
 .nums{display:flex;gap:8px}.nums div{flex:1;padding:8px 10px;border-radius:8px;background:#1b2c27;font-size:14px}.nums b{display:block;font:700 30px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#ffe3b8}
-.qso{display:flex;align-items:flex-end;gap:10px;margin-top:20px;max-width:470px;pointer-events:auto}
+.qso{display:flex;align-items:flex-end;gap:14px;margin-top:20px;max-width:460px;pointer-events:auto}
 .qso[hidden]{display:none}
 .said{flex:1;min-width:0;font:600 14px/20px Barlow,system-ui,sans-serif}
 .qso p{margin:0;height:46px;overflow:hidden;font:500 15px/23px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.qso.en p{height:23px}.qso i{display:none;height:40px;overflow:hidden;font:500 15px/20px Barlow,system-ui,sans-serif;color:#ffe3b8}.qso.en i{display:block}
 .qso button{flex:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #6b8a7e;background:#0e1916b0;color:#ece6d9;font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
 .qso button:hover{border-color:#f2a978;color:#f2a978}.qso button:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .qso button[aria-pressed=true]{background:#e8834a;color:#1a0d05;border-color:#e8834a}
@@ -145,7 +144,7 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <div class="herotext" style="position:relative;max-width:1240px;margin:0 auto;padding-top:64px;pointer-events:none">
 <h1 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(38px,4.6vw,62px);max-width:11em">Plan your HF station, then see how far it gets</h1>
 <p style="margin:16px 0 0;font-size:20px;max-width:24em">Free web apps for portable and home stations, built by Tim, K5OHY. They run in your browser, with nothing to install.</p>
-<div class="qso" id="qso" hidden><div class="said" aria-hidden="true"><b id="qso-who"></b><p><span id="qso-text"></span></p><i id="qso-plain"></i></div><button id="qso-listen" type="button" aria-pressed="false" title="Hear the Morse code">Listen</button><button id="qso-pause" type="button">Pause</button><button id="qso-english" type="button" aria-pressed="false" title="Show what the Morse code says in plain English">In English</button></div>
+<div class="qso" id="qso" hidden><div class="said" aria-hidden="true"><b id="qso-who"></b><p><span id="qso-text"></span></p></div><button id="qso-listen" type="button" aria-pressed="false" title="Hear the Morse code">Listen</button><button id="qso-pause" type="button">Pause</button></div>
 </div>
 <div class="solar" id="solar" role="dialog" aria-label="Solar weather" hidden><h2>Solar weather</h2><button id="solar-close" type="button" aria-label="Close">×</button>
 <div id="solar-out" aria-live="polite"></div><a href="https://farfieldlab.streamlit.app/conditions" target="_blank" rel="noopener">See band conditions in FarField Lab</a></div>
