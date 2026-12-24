@@ -3,22 +3,22 @@
    To change what they say, edit QSO below. T is Tim, D is the distant station. "=" is the Morse break sign and "*" is SK (end of contact). */
 (() => {
   const QSO = [
-    ['T', 'CQ CQ POTA DE K5OHY K5OHY K'],
-    ['D', 'K5OHY DE W1QRO K'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
-    ['T', 'W1QRO DE K5OHY GE UR 599 599 = NAME TIM = QTH BIG SPRING TX US-2989 = HW? K'],
-    ['D', 'R R FB TIM UR 579 = ANT LOG PERIODIC = WHAT IS UR ANT? K'],
-    ['T', 'R = 44 FT PORTABLE DOUBLET UP 30 FT = 17 FT WHIPS ES LADDER LINE = ON THE BLUFF K'],
-    ['D', 'WOW BIG SIG FROM BIG SPRING = HW IS THE VIEW? K'],
-    ['T', 'SUNSET ES WINDMILLS = SAT ON A CACTUS = GOT THE POINT HI HI K'],
-    ['D', 'HI HI = TNX QSO 73 TIM DE W1QRO * E E'],
-    ['T', '73 ES GUD DX DE K5OHY * E E'],
+    ['T', 'CQ POTA DE K5OHY K'],
+    ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
+    ['T', 'W1QRO GE UR 599 TX BK'],
+    ['D', 'BK UR 599 MA = WOW BIG SIG WHAT ANT? BK'],
+    ['T', 'BK WHIP DOUBLET UP 28 FT = BUT ON EDGE OF SCENIC MTN SO I SAY 228 FT HI HI BK'],   // the bluff stands about 200 ft above the plains
+    ['D', 'HI HI NICE PERCH BK'],
+    ['T', 'RLY HELPS MY TAKEOFF ANGLE = 1 STEP BACK ES I TAKE OFF TOO HI HI BK'],
+    ['D', 'HI HI WATCH UR STEP = 73 E E'],
+    ['T', '73 TU E E'],
   ];
   const EGGS = { cactus: 'OUCH', tent: 'ZZZ ZZZ QRX COFFEE', tower: 'WHAT HATH GOD WROUGHT' };
   const CODE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
     N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
     0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.',
     '?': '..--..', '=': '-...-', '-': '-....-', '*': '...-.-' };
-  const UNIT = 0.06;    // seconds for one dot: 20 words a minute
+  const UNIT = 0.048;   // seconds for one dot: 25 words a minute
   const SPEED = 6.5 / UNIT;   // how fast the signal crosses the picture, so that one dot is 6.5 units long
 
   const $ = id => document.getElementById(id);
@@ -40,7 +40,7 @@
   }
   function build(lines) {
     let t = 0.8;
-    return lines.map(([from, words]) => { const o = key(from, words, t); t = o.end + travel + 0.7; return o; });
+    return lines.map(([from, words]) => { const o = key(from, words, t); t = o.end + travel + 0.4; return o; });
   }
   let show = build(QSO), now = 0, last = 0, running = true, sound = null, booked = 0;
 
