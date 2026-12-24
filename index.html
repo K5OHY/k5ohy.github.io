@@ -21,7 +21,7 @@ body{margin:0;background:#0e1916}
 a{color:#f2a978}a:hover{color:#ffc9a3}
 a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .navl{color:#ece6d9;text-decoration:none}.navl:hover{background:#1b2c27;color:#f2a978}
-.card:hover{border-color:#e8834a}
+.card{position:relative}.card:hover{border-color:#e8834a}.card .open::after{content:"";position:absolute;inset:0;border-radius:14px}.card p a{position:relative;z-index:1}
 .mini{transition:filter .25s}.mini:hover,.mini:focus-visible{filter:brightness(1.12)}
 .pin text{fill:#0e1916}.pin:hover rect{fill:#f2a978}
 .hero{height:clamp(640px,44.4vw,780px)}
@@ -32,15 +32,21 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .solar[hidden]{display:none}.solar h2{margin:0 40px 12px 0;font:700 24px/1.1 'Barlow Condensed',Barlow,sans-serif}.solar p{margin:10px 0 0}.solar small{display:block;margin:8px 0 12px;color:#a9b8b0;font-size:14px}
 .solar button{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;color:#ece6d9;font-size:26px;cursor:pointer}
 .nums{display:flex;gap:8px}.nums div{flex:1;padding:8px 10px;border-radius:8px;background:#1b2c27;font-size:14px}.nums b{display:block;font:700 30px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#ffe3b8}
-.qso{display:flex;align-items:flex-end;gap:14px;margin-top:20px;max-width:460px;pointer-events:auto}
+.qso{display:flex;align-items:flex-end;gap:10px;margin-top:20px;max-width:470px;pointer-events:auto}
 .qso[hidden]{display:none}
 .said{flex:1;min-width:0;font:600 14px/20px Barlow,system-ui,sans-serif}
 .qso p{margin:0;height:46px;overflow:hidden;font:500 15px/23px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.qso.en p{height:23px}.qso i{display:none;height:40px;overflow:hidden;font:500 15px/20px Barlow,system-ui,sans-serif;color:#ffe3b8}.qso.en i{display:block}
 .qso button{flex:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #6b8a7e;background:#0e1916b0;color:#ece6d9;font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
 .qso button:hover{border-color:#f2a978;color:#f2a978}.qso button:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 .qso button[aria-pressed=true]{background:#e8834a;color:#1a0d05;border-color:#e8834a}
-@media(max-width:1180px){.pins{display:none}.hero{height:800px}.scene{top:auto;bottom:0;height:600px;left:-240px;width:calc(100% + 240px)}.herotext{padding-top:40px}}
-@media(max-width:600px){.arc{display:none}}
+/* The scene is 1440 units wide. Narrower windows show a part of it, always with the tower in view (its right edge is at 1395). */
+@media(max-width:1365px){.scene{width:1365px;left:calc(100vw - 1365px)}}
+@media(max-width:1240px){.pins{display:none}.hero{height:800px}.scene{top:auto;bottom:0;height:600px;left:calc(100vw - 1323px)}.herotext{padding-top:40px!important}.mini{transform:translate(215px,53px) scale(.8)}}
+@media(max-width:900px){.hero{height:auto;padding-bottom:62vw!important}.scene{width:160vw;height:71.1vw;left:-55vw}}   /* units 495 to 1395 */
+@media(max-width:720px){.hero{padding-bottom:85vw!important}.scene{width:240vw;height:106.7vw;left:-83.4vw}   /* units 500 to 1100, so move the far things closer */
+.far{display:none}#sun{transform:translate(-152px,0)}.town{transform:translate(-112px,0)}.egg-tower{transform:translate(-83px,73px) scale(.85)}
+.qso{flex-wrap:wrap;gap:10px!important}.said{flex:1 0 100%!important}}
 </style>
 </head>
 <body>
@@ -59,14 +65,14 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <circle id="sun" cx="1130" cy="468" r="46" fill="#ffe3b8" role="button" tabindex="0" aria-label="Solar weather"></circle>
 <path d="M0 420 C120 380 200 400 300 372 C400 345 470 392 580 384 C700 376 790 430 900 470 L900 520 L0 520Z" fill="#5d7462"></path>
 <path d="M880 494L905 481H1010L1034 494ZM1200 494L1222 474H1330L1352 482H1440V494Z" fill="#7a5a48"></path>
-<path d="M1020 494V460M1020 460l17.6 6.4M1020 460l-14.3 12.0M1020 460l-3.2 -18.4M1052 494V466M1052 466l5.3 14.5M1052 466l-15.2 -2.7M1052 466l9.9 -11.8M1232 474V444M1232 444l12.6 10.6M1232 444l-15.5 5.6M1232 444l2.9 -16.2M1270 474V440M1270 440l-1.6 18.6M1270 440l-15.3 -10.7M1270 440l16.9 -7.9M1392 482V452M1392 452l16.2 2.9M1392 452l-10.6 12.6M1392 452l-5.6 -15.5" stroke="#f3dcc0" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+<path class="far" d="M1020 494V460M1020 460l17.6 6.4M1020 460l-14.3 12.0M1020 460l-3.2 -18.4M1052 494V466M1052 466l5.3 14.5M1052 466l-15.2 -2.7M1052 466l9.9 -11.8M1232 474V444M1232 444l12.6 10.6M1232 444l-15.5 5.6M1232 444l2.9 -16.2M1270 474V440M1270 440l-1.6 18.6M1270 440l-15.3 -10.7M1270 440l16.9 -7.9M1392 482V452M1392 452l16.2 2.9M1392 452l-10.6 12.6M1392 452l-5.6 -15.5" stroke="#f3dcc0" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
 <rect y="494" width="1440" height="146" fill="url(#plain)"></rect>
 <path d="M900 508H1440M930 526H1440M960 552H1440M1000 588H1440" stroke="#1d2f27" stroke-width="3" opacity=".28"></path>
 <path d="M1168 494L1120 640M1172 494L1330 640M960 520L1440 540" stroke="#e8b98a" stroke-width="1.6" opacity=".45" fill="none"></path>
-<path d="M1096 512v-8h12v8h6v-14h10v14h16v-9h14v9h8v-20h9v20h10v-7h18v7h10v-11h11v11z" fill="#2a2a26"></path>
+<path class="town" d="M1096 512v-8h12v8h6v-14h10v14h16v-9h14v9h8v-20h9v20h10v-7h18v7h10v-11h11v11z" fill="#2a2a26"></path>
 <g fill="#ffe3b8"><circle cx="1077" cy="538" r="1.6"></circle><circle cx="1079" cy="547" r="1.8"></circle><circle cx="1154" cy="505" r="0.9"></circle><circle cx="996" cy="522" r="1.3"></circle><circle cx="1267" cy="544" r="1.8"></circle><circle cx="1127" cy="508" r="1.0"></circle><circle cx="1110" cy="525" r="1.4"></circle><circle cx="1176" cy="527" r="1.4"></circle><circle cx="1217" cy="514" r="1.1"></circle><circle cx="1169" cy="545" r="1.8"></circle><circle cx="1169" cy="539" r="1.6"></circle><circle cx="1121" cy="508" r="1.0"></circle><circle cx="1136" cy="505" r="0.9"></circle><circle cx="1139" cy="543" r="1.7"></circle><circle cx="1178" cy="549" r="1.9"></circle><circle cx="1216" cy="543" r="1.7"></circle><circle cx="1118" cy="525" r="1.3"></circle><circle cx="1351" cy="532" r="1.5"></circle><circle cx="1215" cy="533" r="1.5"></circle><circle cx="1336" cy="548" r="1.9"></circle><circle cx="1215" cy="517" r="1.2"></circle><circle cx="1126" cy="509" r="1.0"></circle><circle cx="1182" cy="514" r="1.1"></circle><circle cx="1187" cy="528" r="1.4"></circle><circle cx="1278" cy="516" r="1.1"></circle><circle cx="1167" cy="515" r="1.1"></circle><circle cx="1201" cy="515" r="1.1"></circle><circle cx="1087" cy="522" r="1.3"></circle><circle cx="1158" cy="549" r="1.9"></circle><circle cx="1140" cy="505" r="0.9"></circle><circle cx="1165" cy="505" r="0.9"></circle><circle cx="1020" cy="538" r="1.6"></circle><circle cx="1099" cy="505" r="0.9"></circle><circle cx="1238" cy="506" r="0.9"></circle><circle cx="1244" cy="510" r="1.0"></circle><circle cx="1335" cy="536" r="1.6"></circle><circle cx="1327" cy="516" r="1.2"></circle><circle cx="1088" cy="517" r="1.2"></circle><circle cx="1037" cy="507" r="1.0"></circle><circle cx="1145" cy="536" r="1.6"></circle><circle cx="1208" cy="506" r="0.9"></circle><circle cx="1023" cy="547" r="1.8"></circle><circle cx="1223" cy="529" r="1.4"></circle><circle cx="1202" cy="545" r="1.8"></circle><circle cx="1074" cy="525" r="1.4"></circle><circle cx="1309" cy="515" r="1.1"></circle><circle cx="1146" cy="507" r="0.9"></circle><circle cx="1208" cy="509" r="1.0"></circle><circle cx="1070" cy="509" r="1.0"></circle><circle cx="1257" cy="519" r="1.2"></circle><circle cx="1157" cy="512" r="1.1"></circle><circle cx="1048" cy="521" r="1.3"></circle><circle cx="1087" cy="520" r="1.2"></circle><circle cx="1322" cy="506" r="0.9"></circle><circle cx="1222" cy="523" r="1.3"></circle><circle cx="1186" cy="535" r="1.6"></circle><circle cx="1131" cy="547" r="1.8"></circle><circle cx="1075" cy="507" r="1.0"></circle><circle cx="1068" cy="520" r="1.2"></circle><circle cx="1251" cy="514" r="1.1"></circle><circle cx="1282" cy="521" r="1.3"></circle><circle cx="1312" cy="549" r="1.9"></circle><circle cx="1164" cy="521" r="1.3"></circle><circle cx="1044" cy="522" r="1.3"></circle><circle cx="1174" cy="514" r="1.1"></circle><circle cx="1130" cy="518" r="1.2"></circle><circle cx="1189" cy="549" r="1.9"></circle><circle cx="1267" cy="523" r="1.3"></circle><circle cx="1139" cy="516" r="1.1"></circle></g>
 <path d="M0 470 C110 440 190 474 300 446 C390 424 470 470 560 452 L640 640 L0 640Z" fill="#2f5144"></path>
-<a class="mini" href="https://k5ohy.github.io/pota-terrain/#tx" aria-label="The bluff at Big Spring, colored by signal score. Open POTA Terrain">
+<a class="mini" href="https://k5ohy.github.io/pota-terrain/#tx/US-2989/EU" aria-label="The bluff at Big Spring, colored by signal score. Open POTA Terrain">
 <clipPath id="mesa"><path d="M312 530 C338 512 350 488 362 462 C367 450 370 436 377 422 L386 417 L404 414 L432 415 L458 411 L492 412 L512 414 L520 420 C526 434 531 443 539 446 C546 446 550 432 556 424 L566 420 L590 421 L603 424 C612 432 622 440 640 452 L640 540 Z"></path></clipPath>
 <g clip-path="url(#mesa)">
 <path d="M300 400H650V540H300Z" fill="#4f9a98"></path>
@@ -132,14 +138,14 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <g class="pins">
 <a class="pin" href="https://k5ohy.github.io/antenna-bench/"><path d="M1010 248 L994 236" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="1010" y="232" width="246" height="50" rx="8" fill="#ece6d9"></rect><text x="1024" y="253" font-size="17" font-weight="600">Which antenna should I use?</text><text x="1024" y="272" font-size="15">Antenna Bench</text></a>
 <a class="pin" href="https://farfieldlab.streamlit.app/"><path d="M1264 352 L1331 436" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="1040" y="318" width="224" height="50" rx="8" fill="#ece6d9"></rect><text x="1054" y="339" font-size="17" font-weight="600">How far did I get out?</text><text x="1054" y="358" font-size="15">FarField Lab</text></a>
-<a class="pin" href="https://hfta-lab.web.app/"><path d="M990 590 L934 500" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="990" y="572" width="266" height="50" rx="8" fill="#ece6d9"></rect><text x="1004" y="593" font-size="17" font-weight="600">What does my ground do?</text><text x="1004" y="612" font-size="15">HF Terrain Lab</text></a>
+<a class="pin" href="https://hfta-lab.web.app/"><path d="M990 590 L934 500" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="990" y="572" width="266" height="50" rx="8" fill="#ece6d9"></rect><text x="1004" y="593" font-size="17" font-weight="600">Will my terrain help or hurt?</text><text x="1004" y="612" font-size="15">HF Terrain Lab</text></a>
 <a class="pin" href="https://k5ohy.github.io/pota-terrain/"><path d="M470 540 L463 466" fill="none" stroke="#ece6d9" stroke-width="2"></path><rect x="330" y="540" width="226" height="50" rx="8" fill="#ece6d9"></rect><text x="344" y="561" font-size="17" font-weight="600">Where should I set up?</text><text x="344" y="580" font-size="15">POTA Terrain</text></a>
 </g>
 </svg>
 <div class="herotext" style="position:relative;max-width:1240px;margin:0 auto;padding-top:64px;pointer-events:none">
 <h1 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(38px,4.6vw,62px);max-width:11em">Plan your HF station, then see how far it gets</h1>
 <p style="margin:16px 0 0;font-size:20px;max-width:24em">Free web apps for portable and home stations, built by Tim, K5OHY. They run in your browser, with nothing to install.</p>
-<div class="qso" id="qso" hidden><div class="said" aria-hidden="true"><b id="qso-who"></b><p><span id="qso-text"></span></p></div><button id="qso-listen" type="button" aria-pressed="false" title="Hear the Morse code">Listen</button><button id="qso-pause" type="button">Pause</button></div>
+<div class="qso" id="qso" hidden><div class="said" aria-hidden="true"><b id="qso-who"></b><p><span id="qso-text"></span></p><i id="qso-plain"></i></div><button id="qso-listen" type="button" aria-pressed="false" title="Hear the Morse code">Listen</button><button id="qso-pause" type="button">Pause</button><button id="qso-english" type="button" aria-pressed="false" title="Show what the Morse code says in plain English">In English</button></div>
 </div>
 <div class="solar" id="solar" role="dialog" aria-label="Solar weather" hidden><h2>Solar weather</h2><button id="solar-close" type="button" aria-label="Close">×</button>
 <div id="solar-out" aria-live="polite"></div><a href="https://farfieldlab.streamlit.app/conditions" target="_blank" rel="noopener">See band conditions in FarField Lab</a></div>
@@ -155,7 +161,7 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Which antenna should I use?</h3>
 <p style="margin:0;font-weight:600;color:#f2a978">Antenna Bench</p>
 <p style="margin:0 0 10px;color:#c3cdc7">Set up and compare portable antennas side by side, with feed line and matching losses included. Download any model and change it yourself.</p>
-<a href="https://k5ohy.github.io/antenna-bench/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open Antenna Bench</a>
+<a class="open" href="https://k5ohy.github.io/antenna-bench/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open Antenna Bench</a>
 </div>
 </article>
 
@@ -165,17 +171,17 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">How far did I get out?</h3>
 <p style="margin:0;font-weight:600;color:#f2a978">FarField Lab</p>
 <p style="margin:0 0 10px;color:#c3cdc7">See who heard you on the Reverse Beacon Network and WSPR. Compare two antennas on the air, check which bands are open, or explore your activation log.</p>
-<a href="https://farfieldlab.streamlit.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open FarField Lab</a>
+<a class="open" href="https://farfieldlab.streamlit.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open FarField Lab</a>
 </div>
 </article>
 
 <article class="card" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
 <img src="img/terrain-lab.png" width="1240" height="698" loading="lazy" alt="Signal pattern from an antenna above sloping ground, 5.5 dB stronger at a low 5 degree angle than over flat ground" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center">
 <div style="padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex-grow:1">
-<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">What does my ground do?</h3>
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Will my terrain help or hurt?</h3>
 <p style="margin:0;font-weight:600;color:#f2a978">HF Terrain Lab</p>
 <p style="margin:0 0 10px;color:#c3cdc7">Enter your location, antenna and height. See how your own hills and slopes change your signal in every direction, and which height works best.</p>
-<a href="https://hfta-lab.web.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open HF Terrain Lab</a>
+<a class="open" href="https://hfta-lab.web.app/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open HF Terrain Lab</a>
 </div>
 </article>
 
@@ -185,7 +191,8 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 <h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">Where should I set up?</h3>
 <p style="margin:0;font-weight:600;color:#f2a978">POTA Terrain</p>
 <p style="margin:0 0 10px;color:#c3cdc7">Parks on the Air sites in all 50 states, ranked by how the ground helps or blocks a 20 m signal. See the best spot by car, on a trail, and the one to avoid.</p>
-<a href="https://k5ohy.github.io/pota-terrain/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open POTA Terrain</a>
+<p style="margin:0 0 10px;color:#c3cdc7"><b style="color:#ece6d9">Same park, same antenna:</b> almost 10 dB apart toward Europe on 20 m, by our terrain model. <a href="https://k5ohy.github.io/pota-terrain/#tx/US-2989/EU">See Big Spring State Park</a></p>
+<a class="open" href="https://k5ohy.github.io/pota-terrain/" style="align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#e8834a;color:#1a0d05;font-weight:600;text-decoration:none">Open POTA Terrain</a>
 </div>
 </article>
 

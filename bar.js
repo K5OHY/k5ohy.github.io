@@ -28,6 +28,7 @@
     a[aria-current]{color:#f2a978;box-shadow:inset 0 -3px #e8834a}
     .home{margin-right:auto;font-weight:700;font-size:17px}
     @media(max-width:600px){span{display:none}nav{padding:0 3px}a{padding:0 5px;font-size:13.5px}.home{font-size:16px}}
+    @media(max-width:350px){nav{padding:0}a{padding:0 4px;font-size:12px}.home{font-size:14px}}
     @media print{nav{display:none}}
   </style><nav aria-label="K5OHY apps"><a class="home" href="https://k5ohy.github.io/"${here === 'home' ? ' aria-current="page"' : ''}>K5OHY</a>${APPS.map(link).join('')}</nav>`;
 })();
