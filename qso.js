@@ -5,13 +5,14 @@
   const QSO = [
     ['T', 'CQ POTA DE K5OHY K'],
     ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
-    ['T', 'W1QRO GA SAM UR 599 BK'],   // Sam, as in Morse
-    ['D', 'R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = KEY IS A 1938 MCELROY MAC KEY = WHAT ANT TODAY? BK'],   // a real one, by the world champion telegrapher Ted McElroy
-    ['T', 'R R FB ON THE BUG SAM UR FIST IS SMOOTH = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
+    ['T', 'W1QRO GA SAM UR 5NN BK'],   // Sam, as in Morse
+    ['D', 'R GA TIM FB SIG UR 5NN PLUS = QTH BOSTON MA = ANT HR IS LOG PERIODIC UP 70 FT = KEY IS A 1938 MCELROY = WHAT ANT TODAY? BK'],   // Ted McElroy, the champion telegrapher, made his keys in Boston
+    ['T', 'R R FB ON BUG SOUNDS GREAT SAM = MY KEY IS N0SA M5 = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
     ['D', 'R FB FB TIM = WHAT DO THEY CALL THE BLUFF? BK'],
     ['T', 'R SCENIC MOUNTAIN = 200 FT IS A MOUNTAIN HERE HI HI BK'],
-    ['D', 'R HI HI FB = THEN MY TOWER IS A HILL = BUG ES I SAY 73 TIM E E'],
-    ['T', 'R 73 SAM E E'],
+    ['D', 'R HI HI FB TIM = GUD LUCK ES CU AGN SOON 73 K'],
+    ['T', 'R TNX 73 ES CUL DE K5OHY E E'],
+    ['D', 'E E'],
   ];
   const EGGS = { cactus: 'OUCH', tent: 'ZZZ ZZZ QRX COFFEE', tower: 'WHAT HATH GOD WROUGHT' };
   const CODE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
