@@ -6,8 +6,8 @@
     ['T', 'CQ POTA DE K5OHY K'],
     ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
     ['T', 'W1QRO GA SAM UR 599 BK'],   // Sam, as in Morse
-    ['D', 'R R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = KEY IS A RARE 1917 VIBROPLEX UPRIGHT BUG = WHAT ANT TODAY? BK'],   // a real one: made about 1917 to 1919, and few are left
-    ['T', 'R R WOW FB BUG SAM = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
+    ['D', 'R R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = KEY IS A 1938 MCELROY MAC KEY = WHAT ANT TODAY? BK'],   // a real one, by the world champion telegrapher Ted McElroy
+    ['T', 'R R FB ON THE BUG SAM UR FIST IS SMOOTH = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
     ['D', 'R R FB FB TIM = WHAT DO THEY CALL THE BLUFF? BK'],
     ['T', 'R SCENIC MOUNTAIN = 200 FT IS A MOUNTAIN HERE HI HI BK'],
     ['D', 'R R HI HI FB = THEN MY TOWER IS A HILL = BUG ES I SAY 73 TIM E E'],
@@ -20,6 +20,8 @@
     '?': '..--..', '=': '-...-', '-': '-....-', '*': '...-.-' };
   const UNIT = 0.048;   // seconds for one dot: 25 words a minute
   const SPEED = 6.5 / UNIT;   // how fast the signal crosses the picture, so that one dot is 6.5 units long
+
+  const TURN = 0.6;     // seconds between one of them stopping and the other starting
 
   const $ = id => document.getElementById(id);
   const arc = $('arc'), arm = $('arm'), lamp = $('lamp'), who = $('qso-who'), text = $('qso-text'), listen = $('qso-listen'), pause = $('qso-pause');
@@ -48,30 +50,33 @@
   }
   function build(lines) {
     let t = 0.8;
-    return lines.map(([from, words]) => { const o = key(from, words, t); t = o.end + travel + 0.4; return o; });
+    return lines.map(([from, words]) => { const o = key(from, words, t); t = o.end + TURN; return o; });
   }
   let show = build(QSO), now = 0, last = 0, running = true, sound = null, booked = 0;
 
   function play(lines) { show = build(lines); now = 0; booked = 0; quiet(); }
 
   // The dots and dashes on their way. The first one sent is always in front.
+  // Each station has its own line, since an answer can set off while the last words are still on their way.
+  const back = arc.cloneNode(); back.removeAttribute('id'); back.setAttribute('stroke', '#9fe0cf'); arc.after(back);
   function drawSky() {
-    const on = [];
-    for (const o of show) {
-      if (now < o.start || now > o.end + travel) continue;
-      for (const [a, b] of o.downs) {
-        const head = Math.min((now - a) * SPEED, length), tail = Math.max((now - b) * SPEED + 4.5, 0);
-        if (head <= 0 || tail >= length) continue;
-        const l = Math.max(head - tail, 0.1);
-        on.push(o.from === 'T' ? [tail, l] : [length - head, l]);
+    for (const [from, line] of [['T', arc], ['D', back]]) {
+      const on = [];
+      for (const o of show) {
+        if (o.from !== from || now < o.start || now > o.end + travel) continue;
+        for (const [a, b] of o.downs) {
+          const head = Math.min((now - a) * SPEED, length), tail = Math.max((now - b) * SPEED + 4.5, 0);
+          if (head <= 0 || tail >= length) continue;
+          const l = Math.max(head - tail, 0.1);
+          on.push(from === 'T' ? [tail, l] : [length - head, l]);
+        }
       }
-      arc.setAttribute('stroke', o.from === 'T' ? '#ffe3b8' : '#9fe0cf');
+      on.sort((a, b) => a[0] - b[0]);
+      let at = 0; const dash = [0];
+      for (const [s, l] of on) { dash.push(Math.max(s - at, 0).toFixed(1), l.toFixed(1)); at = s + l; }
+      dash.push(length * 2);
+      line.setAttribute('stroke-dasharray', dash.join(' '));
     }
-    on.sort((a, b) => a[0] - b[0]);
-    let at = 0; const dash = [0];
-    for (const [s, l] of on) { dash.push(Math.max(s - at, 0).toFixed(1), l.toFixed(1)); at = s + l; }
-    dash.push(length * 2);
-    arc.setAttribute('stroke-dasharray', dash.join(' '));
   }
   let shown = '';
   function draw() {
