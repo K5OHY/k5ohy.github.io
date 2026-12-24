@@ -12,7 +12,7 @@
     ['bench', 'Antenna Bench', '', 'https://k5ohy.github.io/antenna-bench/'],
     ['farfield', 'FarField', ' Lab', 'https://farfieldlab.streamlit.app/'],
     ['hfta', 'HF Terrain', ' Lab', 'https://hfta-lab.web.app/'],
-    ['pota', 'POTA', ' map', 'https://k5ohy.github.io/pota-terrain/'],
+    ['pota', 'POTA', ' Terrain', 'https://k5ohy.github.io/pota-terrain/'],
   ];
   const host = document.getElementById('k5ohy-bar');
   if (!host || host.shadowRoot) return;
