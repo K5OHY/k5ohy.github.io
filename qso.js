@@ -6,12 +6,12 @@
     ['T', 'CQ POTA DE K5OHY K'],
     ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
     ['T', 'W1QRO GA SAM UR 599 BK'],   // Sam, as in Morse
-    ['D', 'BK GA TIM NICE SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = WHAT ANT TODAY? BK'],
-    ['T', 'BK FB SAM = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
-    ['D', 'BK WOW FB = WHAT DO THEY CALL THE BLUFF? BK'],
-    ['T', 'BK SCENIC MOUNTAIN = 200 FT IS A MOUNTAIN HERE HI HI BK'],
-    ['D', 'HI HI THEN MY TOWER IS A HILL = TNX TIM 73 E E'],
-    ['T', '73 SAM E E'],
+    ['D', 'R R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT ES KEY IS A BUG = WHAT ANT TODAY? BK'],
+    ['T', 'R R FB SAM NICE FIST = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
+    ['D', 'R R FB FB TIM = WHAT DO THEY CALL THE BLUFF? BK'],
+    ['T', 'R SCENIC MOUNTAIN = 200 FT IS A MOUNTAIN HERE HI HI BK'],
+    ['D', 'R R HI HI FB = THEN MY TOWER IS A HILL = TNX TIM 73 E E'],
+    ['T', 'R 73 SAM E E'],
   ];
   const EGGS = { cactus: 'OUCH', tent: 'ZZZ ZZZ QRX COFFEE', tower: 'WHAT HATH GOD WROUGHT' };
   const CODE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
@@ -26,14 +26,22 @@
   if (!arc || !listen) return;
   const length = arc.getTotalLength(), travel = length / SPEED;
 
-  // Turn the words into key-down times
+  // Turn the words into key-down times. Tim's keyer is even. Sam is on a bug: the spring makes quick, perfectly even dits,
+  // but every dah and every space is made by hand, so the dahs run long and no two are quite alike.
   function key(from, words, start) {
-    const downs = [], letters = [];
-    let t = start;
+    const downs = [], letters = [], bug = from === 'D';
+    let t = start, seed = words.length;
+    const hand = () => (seed = seed * 16807 % 2147483647) / 2147483647;   // the same swing every time
     for (const c of words) {
       if (c === ' ') { letters.push([t, ' ']); t += 4 * UNIT; continue; }   // 3 already passed after the letter: 7 in all
-      for (const e of CODE[c]) { const d = (e === '-' ? 3 : 1) * UNIT; downs.push([t, t + d]); t += d + UNIT; }
-      t += 2 * UNIT;
+      const code = CODE[c];
+      for (let i = 0; i < code.length; i++) {
+        const dah = code[i] === '-', held = dah && i === code.length - 1 ? 0.8 : 0;   // a bug operator leans on the last dah
+        const d = (!bug ? (dah ? 3 : 1) : dah ? 3.3 + hand() + held : 0.85) * UNIT;
+        downs.push([t, t + d]);
+        t += d + (!bug ? 1 : dah ? 0.9 + 0.4 * hand() : 0.85) * UNIT;
+      }
+      t += (bug ? 1.7 + 0.8 * hand() : 2) * UNIT;
       letters.push([t - 3 * UNIT, c === '*' ? 'SK' : c === '=' ? 'BT' : c]);
     }
     return { from, start, end: t, downs, letters };
