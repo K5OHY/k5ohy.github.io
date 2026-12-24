@@ -5,13 +5,13 @@
   const QSO = [
     ['T', 'CQ POTA DE K5OHY K'],
     ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
-    ['T', 'W1QRO GE UR 599 TX BK'],
-    ['D', 'BK UR 599 MA = WOW BIG SIG WHAT ANT? BK'],
-    ['T', 'BK WHIP DOUBLET UP 28 FT = BUT ON EDGE OF SCENIC MTN SO I SAY 228 FT HI HI BK'],   // the bluff stands about 200 ft above the plains
-    ['D', 'HI HI NICE PERCH BK'],
-    ['T', 'RLY HELPS MY TAKEOFF ANGLE = 1 STEP BACK ES I TAKE OFF TOO HI HI BK'],
-    ['D', 'HI HI WATCH UR STEP = 73 E E'],
-    ['T', '73 TU E E'],
+    ['T', 'W1QRO GA SAM UR 599 BK'],   // Sam, as in Morse
+    ['D', 'BK GA TIM NICE SIG UR 599 PLUS = WHAT ANT TODAY? BK'],
+    ['T', 'BK WHIP DOUBLET UP 28 FT ES 75 W = ON EDGE OF 200 FT BLUFF HELPS MY TAKEOFF BK'],
+    ['D', 'BK FB = HAS BLUFF GOT A NAME? BK'],
+    ['T', 'BK SCENIC MOUNTAIN = IN W TEXAS 200 FT IS A MOUNTAIN HI HI BK'],
+    ['D', 'HI HI TNX TIM 73 E E'],
+    ['T', '73 SAM E E'],
   ];
   const EGGS = { cactus: 'OUCH', tent: 'ZZZ ZZZ QRX COFFEE', tower: 'WHAT HATH GOD WROUGHT' };
   const CODE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
