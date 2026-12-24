@@ -148,7 +148,8 @@
     setSound(on);
   };
   pause.onclick = () => setRunning(!running);
-  document.addEventListener('visibilitychange', () => { booked = 0; if (document.hidden) quiet(); });
+  // Leaving for an app or another tab turns the sound off for good, so that it can't start again by surprise on the way back
+  document.addEventListener('visibilitychange', () => { booked = 0; if (document.hidden && sound) setSound(false); });
   for (const [id, words] of Object.entries(EGGS)) for (const el of document.querySelectorAll('.egg-' + id))
     el.addEventListener('click', () => { setRunning(true); play([[id === 'tower' ? 'D' : 'T', words]]); });
 
