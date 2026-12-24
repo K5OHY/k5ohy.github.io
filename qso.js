@@ -6,11 +6,11 @@
     ['T', 'CQ POTA DE K5OHY K'],
     ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
     ['T', 'W1QRO GA SAM UR 599 BK'],   // Sam, as in Morse
-    ['D', 'R R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT ES KEY IS A BUG = WHAT ANT TODAY? BK'],
-    ['T', 'R R FB SAM NICE FIST = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
+    ['D', 'R R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = KEY IS A RARE 1917 VIBROPLEX UPRIGHT BUG = WHAT ANT TODAY? BK'],   // a real one: made about 1917 to 1919, and few are left
+    ['T', 'R R WOW FB BUG SAM = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
     ['D', 'R R FB FB TIM = WHAT DO THEY CALL THE BLUFF? BK'],
     ['T', 'R SCENIC MOUNTAIN = 200 FT IS A MOUNTAIN HERE HI HI BK'],
-    ['D', 'R R HI HI FB = THEN MY TOWER IS A HILL = TNX TIM 73 E E'],
+    ['D', 'R R HI HI FB = THEN MY TOWER IS A HILL = BUG ES I SAY 73 TIM E E'],
     ['T', 'R 73 SAM E E'],
   ];
   const EGGS = { cactus: 'OUCH', tent: 'ZZZ ZZZ QRX COFFEE', tower: 'WHAT HATH GOD WROUGHT' };
