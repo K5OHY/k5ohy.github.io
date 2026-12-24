@@ -6,11 +6,11 @@
     ['T', 'CQ POTA DE K5OHY K'],
     ['D', 'W1QRO'],   // suffixes QRA to QUZ are never issued in the US, so this can't be anyone's call. QRO means "high power".
     ['T', 'W1QRO GA SAM UR 599 BK'],   // Sam, as in Morse
-    ['D', 'R R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = KEY IS A 1938 MCELROY MAC KEY = WHAT ANT TODAY? BK'],   // a real one, by the world champion telegrapher Ted McElroy
+    ['D', 'R GA TIM FB SIG UR 599 PLUS = ANT HR IS LOG PERIODIC UP 70 FT = KEY IS A 1938 MCELROY MAC KEY = WHAT ANT TODAY? BK'],   // a real one, by the world champion telegrapher Ted McElroy
     ['T', 'R R FB ON THE BUG SAM UR FIST IS SMOOTH = USING MY WHIP DOUBLET UP 28 FT ES 75 W = IM ON EDGE OF 200 FT BLUFF SO IT HELPS MY TAKEOFF BK'],
-    ['D', 'R R FB FB TIM = WHAT DO THEY CALL THE BLUFF? BK'],
+    ['D', 'R FB FB TIM = WHAT DO THEY CALL THE BLUFF? BK'],
     ['T', 'R SCENIC MOUNTAIN = 200 FT IS A MOUNTAIN HERE HI HI BK'],
-    ['D', 'R R HI HI FB = THEN MY TOWER IS A HILL = BUG ES I SAY 73 TIM E E'],
+    ['D', 'R HI HI FB = THEN MY TOWER IS A HILL = BUG ES I SAY 73 TIM E E'],
     ['T', 'R 73 SAM E E'],
   ];
   const EGGS = { cactus: 'OUCH', tent: 'ZZZ ZZZ QRX COFFEE', tower: 'WHAT HATH GOD WROUGHT' };
@@ -34,12 +34,13 @@
     const downs = [], letters = [], bug = from === 'D';
     let t = start, seed = words.length;
     const hand = () => (seed = seed * 16807 % 2147483647) / 2147483647;   // the same swing every time
-    for (const c of words) {
+    for (const [n, c] of [...words].entries()) {
       if (c === ' ') { letters.push([t, ' ']); t += 4 * UNIT; continue; }   // 3 already passed after the letter: 7 in all
       const code = CODE[c];
+      const roger = bug && c === 'R' && (words[n - 1] || ' ') === ' ' && (words[n + 1] || ' ') === ' ';   // a bug man's roger: di-daaaaah-dit
       for (let i = 0; i < code.length; i++) {
         const dah = code[i] === '-', held = dah && i === code.length - 1 ? 0.8 : 0;   // a bug operator leans on the last dah
-        const d = (!bug ? (dah ? 3 : 1) : dah ? 3.3 + hand() + held : 0.85) * UNIT;
+        const d = (!bug ? (dah ? 3 : 1) : roger && dah ? 11 : dah ? 3.3 + hand() + held : 0.85) * UNIT;
         downs.push([t, t + d]);
         t += d + (!bug ? 1 : dah ? 0.9 + 0.4 * hand() : 0.85) * UNIT;
       }
