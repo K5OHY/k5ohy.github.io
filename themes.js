@@ -1,7 +1,7 @@
 /* Holiday dress for the home page. The first theme below whose dates include today (on the visitor's clock) is used, both days included.
    To look at one on any day, add ?theme=christmas to the address, or ?theme=none to see the plain page. It has:
      greeting  what Tim sends on his bug before the usual contact in qso.js
-     music     a YouTube video, played quietly while the sound is on. YouTube's rules: the player must be in sight and at least 200 by 200
+     music     a recording, played quietly under the Morse code while the sound is on (volume 1 = as recorded), with a credit line
      hat       drawn on Tim's head (0,0 is between the eyes)
      scene     drawn over the picture (units of the 1440 by 640 scene)
      snow      how many flakes fall */
@@ -19,7 +19,7 @@
     {
       id: 'christmas', from: [12, 1], to: [12, 26],
       greeting: 'MERRY CHRISTMAS ES HAPPY NEW YEAR FROM TIM K5OHY',
-      music: { video: 'kUSViUX2fak', title: 'Tim plays The First Noel', volume: 20 },
+      music: { file: 'audio/first-noel.mp3', volume: 0.22, title: 'Tim plays The First Noel', page: 'https://www.youtube.com/watch?v=kUSViUX2fak', credit: 'Arranged by Beall and Finch' },
       snow: 110,
       hat: `<path d="M-22-27C-22-47-11-65 8-66C25-66 36-54 39-37L31-34C28-43 23-47 19-46C21-40 22-33 22-27Z" fill="#c8323a"/>
         <path d="M8-66C25-66 36-54 39-37L31-34C28-43 23-47 19-46C17-53 13-58 5-60Z" fill="#a3242c"/>
@@ -54,27 +54,27 @@
     }
   };
 
-  // Music. Nothing comes from YouTube until the visitor presses Listen.
+  // Music. The file is only fetched when the visitor presses Listen. It goes through the same audio context as the Morse code,
+  // because iPhones ignore the volume of a plain audio element.
   if (!theme.music) return;
-  const box = $('tune'), apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
-  let player = null, ready = false, wanted = false, shut = false;
-  const go = () => { if (!ready) return; if (!wanted) player.pauseVideo(); else if (!apple) player.playVideo(); };
-  const gone = () => { shut = true; box.hidden = true; try { player?.destroy(); } catch {} ready = false; };
-  $('tune-close').onclick = gone;
-  theme.play = on => {
-    wanted = on;
-    if (shut) return;
-    if (!on || player) return go();
-    box.hidden = false; $('tune-title').textContent = theme.music.title;
-    player = {};   // asked for
-    window.onYouTubeIframeAPIReady = () => {
-      if (shut) return;
-      player = new YT.Player('tune-video', {
-        width: 220, height: 200, videoId: theme.music.video, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0 },
-        // iPhones and iPads ignore the volume, so there the visitor starts the music with a tap, or it would drown out the Morse code
-        events: { onReady: e => { ready = true; e.target.setVolume(theme.music.volume); go(); }, onError: gone },
-      });
-    };
-    const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; api.onerror = gone; document.head.append(api);
+  const box = $('tune'), { file, volume, title, page, credit } = theme.music;
+  let song = null, level = null, stop = 0, shut = false;
+  $('tune-link').textContent = title; $('tune-link').href = page; $('tune-credit').textContent = credit;
+  $('tune-close').onclick = () => { theme.play(false); shut = true; };
+  theme.play = (on, ctx) => {
+    clearTimeout(stop);
+    box.hidden = !on || shut;
+    if (on && !shut) {
+      if (!song) {
+        song = new Audio(file); song.loop = true; song.onerror = () => { shut = box.hidden = true; };
+        level = ctx.createGain(); level.gain.value = 0;
+        ctx.createMediaElementSource(song).connect(level).connect(ctx.destination);
+      }
+      song.play().catch(() => {});
+      level.gain.cancelScheduledValues(0); level.gain.setTargetAtTime(volume, level.context.currentTime, 0.7);
+    } else if (song) {
+      level.gain.cancelScheduledValues(0); level.gain.setTargetAtTime(0, level.context.currentTime, 0.06);
+      stop = setTimeout(() => song.pause(), 300);
+    }
   };
 })();

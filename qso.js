@@ -141,7 +141,7 @@
     }
     sound.on = on; booked = 0;
     if (on) sound.ctx.resume(); else quiet();
-    window.holiday?.play?.(on);
+    window.holiday?.play?.(on, sound.ctx);
     listen.setAttribute('aria-pressed', on);
     listen.textContent = on ? 'Sound off' : 'Listen';
   }
