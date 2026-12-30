@@ -51,6 +51,11 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 @media(max-width:720px){.hero{padding-bottom:85vw!important}.scene{width:240vw;height:106.7vw;left:-83.4vw}   /* units 500 to 1100, so move the far things closer */
 .far{display:none}#sun{transform:translate(-152px,0)}.town{transform:translate(-112px,0)}.egg-tower{transform:translate(-83px,73px) scale(.85)}
 .qso{flex-wrap:wrap;gap:10px!important}.said{flex:1 0 100%!important}}
+.print{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,38fr) minmax(0,22fr)}.print img,.inside{display:block;width:100%;height:100%}.print img{object-fit:cover;object-position:62% 50%;position:absolute;inset:0 0 0 auto;width:22%}
+.look{position:relative;min-height:330px;background:radial-gradient(#1d352d,#15231f 72%)}.inside{position:absolute;inset:0}#hub3d{position:absolute;inset:0;z-index:1;width:100%;height:100%;cursor:grab;touch-action:pan-y}#hub3d[hidden]{display:none}#hub3d:active{cursor:grabbing}.words{padding:26px 28px 28px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+/* The current in the hub's wires spells K5OHY, like the signal in the top picture */
+.wire{stroke:#fff3d6;stroke-width:7;stroke-dasharray:30 10 10 10 30 30 10 10 10 10 10 10 10 10 10 30 30 10 30 10 30 30 10 10 10 10 10 10 10 30 30 10 10 10 30 10 30 70;animation:flow 7s linear infinite}.glow{stroke:#ff9a4a;stroke-width:26;opacity:.22}@keyframes flow{from{stroke-dashoffset:680}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.wire{display:none}}
+@media(max-width:1000px){.print{grid-template-columns:62fr 38fr}.words{grid-column:1/3;grid-row:2;padding:22px 24px 24px}.look{min-height:0;aspect-ratio:5/4}.print img{position:static;width:100%;height:0;min-height:100%}}
 </style>
 </head>
 <body>
@@ -221,6 +226,24 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 </div>
 </div>
 </section>
+<section style="padding:clamp(36px,5vw,72px) max(4vw,16px)">
+<div style="max-width:1240px;margin:0 auto">
+<h2 style="margin:0 0 24px;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:clamp(30px,3.4vw,42px)">Print your own antenna hub</h2>
+<article class="card print" style="background:#15231f;border:1px solid #2b3f38;border-radius:14px;overflow:hidden">
+<div class="look"><svg class="inside" viewBox="210 120 1560 890" preserveAspectRatio="xMidYMid slice" role="img" aria-label="See-through 3D render of the hub: brass inserts for the two whips, and the copper wires inside that connect them to the mount">
+<image href="img/whip-hub-inside.jpg" x="210" y="120" width="1560" height="890"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path class="glow" d="M868 232L758 330L704 284L652 238M1160 786L1130 805L1258 498L1330 475L1416 443"/><path class="wire" d="M1056 231A96 11 0 0 1 864 231L758 330L704 284L652 238"/><path class="wire" d="M1165 782L1130 805L1258 498L1330 475L1416 443"/></g></svg><canvas id="hub3d" hidden title="Drag to turn it"></canvas></div>
+<div class="words">
+<h3 style="margin:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;font-size:30px">V dipole whip hub</h3>
+<p style="margin:0;font-weight:600;color:#f2a978">3D printed, free to download</p>
+<p style="margin:0;color:#c3cdc7">Bolt it to a CB mirror mount and screw in two telescoping whips. For coax, the wires inside make the connections.</p>
+<p style="margin:0 0 10px;color:#c3cdc7"><b style="color:#ece6d9">Make it a 44 ft doublet:</b> clip ladder line to the front and 5 ft of wire to the end of each 17 ft whip.</p>
+<a class="open" href="https://www.printables.com/model/1981557-v-dipole-whip-hub-for-cb-mirror-mount" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #e8834a;color:#f2a978;font-weight:600;text-decoration:none">Get the files on Printables</a>
+</div>
+<img src="img/whip-hub.jpg" width="1000" height="630" loading="lazy" alt="The printed hub in use, with two steel whips in a V and ladder line running down">
+</article>
+</div>
+</section>
 </main>
 <footer style="padding:clamp(36px,5vw,72px) max(4vw,16px);background:#0b1412">
 <div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center">
@@ -230,6 +253,7 @@ a:focus-visible{outline:3px solid #f2a978;outline-offset:3px}
 </div>
 </footer>
 </div>
+<script src="hub3d.js"></script>
 <script src="themes.js"></script>
 <script src="qso.js"></script>
 </body>
